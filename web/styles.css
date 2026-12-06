@@ -1,0 +1,1137 @@
+/* ==========================================================================
+   Benchlight · 小坐 — Cinema Darkroom Design System (Vanilla CSS)
+   Palette: Deep Warm Charcoal (#0B0A09) + 2700K Candle Amber (#F6C467)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Serif+SC:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --bg-darkroom: hsl(24, 10%, 4%);       /* #0B0A09 */
+  --bg-elevated: hsl(24, 9%, 7.5%);      /* #141210 */
+  --bg-card-hover: hsl(24, 9%, 10%);     /* #1C1917 */
+  --bg-wood-rail: hsl(24, 18%, 9%);      /* Weathered walnut sill */
+
+  --border-subtle: hsla(36, 30%, 88%, 0.08);
+  --border-warm: hsla(38, 82%, 65%, 0.34);
+
+  --text-primary: hsl(36, 24%, 93%);     /* Warm bone white */
+  --text-secondary: hsl(32, 11%, 66%);
+  --text-muted: hsl(30, 8%, 46%);
+
+  --amber-core: hsl(39, 90%, 68%);       /* 2700K candle core #F6C467 */
+  --amber-deep: hsl(35, 92%, 52%);       /* #F59E0B */
+  --amber-soft: hsla(39, 90%, 68%, 0.14);
+  --amber-halo: hsla(38, 95%, 64%, 0.32);
+
+  --font-serif: "Newsreader", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--bg-darkroom);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+/* Subtle tactile film grain overlay so dark surfaces feel organic, never flat */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.028;
+  background-image: radial-gradient(rgba(255, 244, 224, 0.75) 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
+}
+
+button, input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   VIEW 1: ZERO-LOGIN BENCH CORRIDOR (LOBBY)
+   ========================================================================== */
+
+.corridor-shell {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-ember {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle, hsla(39, 92%, 68%, 0.2) 0%, hsla(24, 10%, 6%, 0.9) 72%);
+  border: 1px solid hsla(39, 85%, 68%, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-ember-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--amber-core);
+  box-shadow: 0 0 12px var(--amber-core), 0 0 24px var(--amber-halo);
+  animation: gentlePulse 5s ease-in-out infinite;
+}
+
+@keyframes gentlePulse {
+  0%, 100% { transform: scale(0.94); opacity: 0.85; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+.brand-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+}
+
+.brand-slogan {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 1px;
+}
+
+.top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: background 0.2s var(--ease-calm), color 0.2s var(--ease-calm), border-color 0.2s var(--ease-calm);
+}
+
+.nav-pill:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+  border-color: hsla(36, 30%, 88%, 0.18);
+}
+
+.nav-pill.pro-active {
+  background: var(--amber-soft);
+  color: var(--amber-core);
+  border-color: var(--border-warm);
+}
+
+.badge-count {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  background: hsla(39, 90%, 68%, 0.16);
+  color: var(--amber-core);
+}
+
+/* Corridor Intro & Mood Filter */
+.corridor-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.intro-copy h2 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+}
+
+.intro-copy p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.filter-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.filter-chip {
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  transition: all 0.2s var(--ease-calm);
+}
+
+.filter-chip:hover {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+}
+
+.filter-chip.active {
+  color: hsl(24, 15%, 7%);
+  background: var(--amber-core);
+  border-color: var(--amber-core);
+  font-weight: 600;
+}
+
+/* 6 Real-World Benches Grid */
+.bench-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.bench-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  overflow: hidden;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.32s var(--ease-calm), border-color 0.32s var(--ease-calm), background 0.32s var(--ease-calm);
+}
+
+.bench-card:hover {
+  transform: translateY(-3px);
+  background: var(--bg-card-hover);
+  border-color: hsla(39, 75%, 68%, 0.32);
+}
+
+.bench-media-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #070605;
+  overflow: hidden;
+}
+
+.bench-media-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s var(--ease-calm), filter 0.4s ease;
+}
+
+.bench-card:hover .bench-media-wrap img {
+  transform: scale(1.035);
+}
+
+.bench-card-top-tags {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mood-tag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: rgba(11, 10, 9, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.seat-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: rgba(11, 10, 9, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--amber-core);
+  border: 1px solid rgba(246, 196, 103, 0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.seat-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber-core);
+  box-shadow: 0 0 6px var(--amber-core);
+}
+
+.bench-card-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.bench-card-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.bench-card-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.bench-card-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.bench-coords {
+  font-family: var(--font-mono);
+}
+
+.enter-link {
+  color: var(--amber-core);
+  font-weight: 500;
+}
+
+/* Journey Footnote Banner */
+.corridor-footer-note {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   VIEW 2: THREE-ZONE DARKROOM SANCTUARY ("上景 · 中席 · 下控")
+   ========================================================================== */
+
+.sanctuary-shell {
+  min-height: 100vh;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+/* Zone 1A: Top Whisper Header (Outside video frame!) */
+.sanctuary-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 36px;
+}
+
+.place-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.place-name {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.place-coords {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.sanctuary-top-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ghost-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.2s var(--ease-calm);
+}
+
+.ghost-btn:hover {
+  color: var(--text-primary);
+  border-color: hsla(36, 30%, 88%, 0.22);
+}
+
+/* Zone 1B + Zone 2 Combined Theater Unit */
+.theater-unit {
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #050504;
+  border: 1px solid hsla(36, 30%, 88%, 0.1);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+  transition: box-shadow 1.2s ease;
+}
+
+/* Ambient halo around frame during Light Mindfulness */
+.theater-unit.mindful-glow {
+  box-shadow: 0 0 55px var(--breath-glow, rgba(246, 196, 103, 0.16)), 0 24px 60px rgba(0, 0, 0, 0.82);
+}
+
+/* Pure 16:9 Real Camera Window — ZERO UI clutter inside! */
+.pov-window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #040403;
+  overflow: hidden;
+}
+
+.pov-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.035);
+  opacity: 0;
+  filter: brightness(1) saturate(1) blur(0px);
+  transition: transform 2.4s var(--ease-calm), opacity 1.4s ease, filter 2.2s var(--ease-calm);
+}
+
+.pov-video.settled {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.pov-video.mindful-dim {
+  filter: brightness(0.54) saturate(0.86) blur(1.4px);
+}
+
+/* Circadian Sleep Dimming Veil */
+.sleep-dim-veil {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s linear;
+}
+
+/* Fullscreen exit hint (only visible when theater-unit is in fullscreen mode) */
+.fs-exit-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 20;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: rgba(11, 10, 9, 0.6);
+  backdrop-filter: blur(8px);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Zone 2: Weathered Wooden Bench Sill & 7–9 Companion Lights */
+.bench-rail {
+  position: relative;
+  background: linear-gradient(180deg, hsl(24, 18%, 10%) 0%, hsl(24, 14%, 6.5%) 100%);
+  border-top: 1px solid hsla(35, 45%, 60%, 0.18);
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  overflow: hidden;
+}
+
+/* Hairline progress glow along top edge of wood rail (no countdown numbers!) */
+.rail-horizon-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1.5px;
+  width: 0%;
+  background: linear-gradient(90deg, hsla(39, 90%, 68%, 0.2), var(--amber-core));
+  transition: width 0.5s linear;
+}
+
+/* Expanding golden wave ripple for Quiet Nod & 90s Anti-Distraction Recall */
+.rail-ripple {
+  position: absolute;
+  top: 50%;
+  left: 28%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.4);
+  opacity: 0;
+  pointer-events: none;
+  border: 1.5px solid var(--amber-core);
+  box-shadow: 0 0 24px var(--amber-core);
+}
+
+.rail-ripple.animate {
+  animation: benchRippleWave 2.4s var(--ease-calm) forwards;
+}
+
+@keyframes benchRippleWave {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0.95; }
+  100% { transform: translate(-50%, -50%) scale(26); opacity: 0; }
+}
+
+.seats-cluster {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.seat-lights-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.seat-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: hsla(36, 20%, 80%, 0.14);
+  transition: all 0.6s var(--ease-calm);
+}
+
+.seat-dot.peer {
+  background: hsla(39, 80%, 76%, 0.68);
+  box-shadow: 0 0 8px hsla(39, 85%, 68%, 0.45);
+}
+
+.seat-dot.self-unlit {
+  width: 12px;
+  height: 12px;
+  border: 1.5px dashed hsla(39, 90%, 68%, 0.65);
+  background: transparent;
+  cursor: pointer;
+}
+
+.seat-dot.self-lit {
+  width: 12px;
+  height: 12px;
+  background: var(--amber-core);
+  box-shadow: 0 0 12px var(--amber-core), 0 0 24px var(--amber-halo);
+  transform: scale(var(--self-light-scale, 1));
+  cursor: pointer;
+}
+
+.presence-status {
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rail-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rail-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: hsla(36, 20%, 90%, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.rail-btn:hover:not(:disabled) {
+  color: var(--text-primary);
+  border-color: var(--border-warm);
+}
+
+.rail-btn:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+.rail-btn.active {
+  background: var(--amber-soft);
+  color: var(--amber-core);
+  border-color: var(--border-warm);
+}
+
+/* ==========================================================================
+   ZONE 3: LOWER DARKROOM THUMB CONTROLS & MINDFULNESS GUIDANCE
+   ========================================================================== */
+
+.lower-darkroom {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Gentle Time-Reached Prompt Bar */
+.gentle-bell-bar {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: hsla(39, 90%, 68%, 0.1);
+  border: 1px solid var(--border-warm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gentle-bell-text {
+  font-size: 13px;
+  color: var(--amber-core);
+}
+
+.primary-amber-btn {
+  padding: 7px 15px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--amber-core);
+  color: hsl(24, 15%, 7%);
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.primary-amber-btn:hover {
+  opacity: 0.92;
+}
+
+.primary-amber-btn:active {
+  transform: scale(0.98);
+}
+
+/* Mode Tabs: Just Sit (Free) | Light Mindfulness (Pro) | Sleep Cabin (Pro) */
+.mode-tabs-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--bg-darkroom);
+  border: 1px solid var(--border-subtle);
+}
+
+.mode-tab {
+  padding: 9px 10px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-align: center;
+  transition: all 0.22s var(--ease-calm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.mode-tab:hover {
+  color: var(--text-primary);
+}
+
+.mode-tab.active {
+  background: var(--bg-elevated);
+  color: var(--amber-core);
+  border: 1px solid var(--border-warm);
+}
+
+.pro-mini-tag {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--amber-soft);
+  color: var(--amber-core);
+}
+
+/* Lower Guidance Readout (Vinyl Lyric Style — Never Overlaps Scenery!) */
+.mindful-lyric-box {
+  min-height: 54px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: hsla(24, 12%, 5%, 0.72);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.mindful-step-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.mindful-phase-pill {
+  color: var(--amber-core);
+  font-weight: 500;
+}
+
+.mindful-cue-line {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.55;
+  transition: opacity 0.6s ease;
+}
+
+/* Controls Row inside each Mode */
+.controls-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.group-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.opt-chip {
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--bg-darkroom);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.18s ease;
+}
+
+.opt-chip:hover {
+  color: var(--text-primary);
+}
+
+.opt-chip.active {
+  color: var(--amber-core);
+  background: var(--amber-soft);
+  border-color: var(--border-warm);
+}
+
+.slider-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.slider-control input[type="range"] {
+  width: 96px;
+  accent-color: var(--amber-core);
+  cursor: pointer;
+}
+
+/* Bottom Secondary Bar: Heart-Note Release */
+.whisper-note-bar {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.heart-note-form {
+  display: flex;
+  flex: 1;
+  min-width: 240px;
+  gap: 8px;
+}
+
+.heart-input {
+  flex: 1;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--bg-darkroom);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  outline: none;
+}
+
+.heart-input:focus {
+  border-color: var(--border-warm);
+}
+
+.dissolve-toast {
+  font-size: 12px;
+  color: var(--amber-core);
+  font-style: italic;
+  animation: fadeMist 3.6s ease forwards;
+}
+
+@keyframes fadeMist {
+  0% { opacity: 0; transform: translateY(4px); }
+  20% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 0.9; transform: translateY(-2px); }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+
+/* ==========================================================================
+   MODALS: FILM SOUVENIR PASS, PASSBOOK JOURNAL & PRO MEMBERSHIP
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(5, 5, 4, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 430px;
+  background: var(--bg-elevated);
+  border: 1px solid hsla(36, 30%, 88%, 0.14);
+  border-radius: 20px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.88);
+}
+
+.modal-card.wide {
+  max-width: 560px;
+}
+
+/* Tactile Film Souvenir Ticket */
+.souvenir-ticket {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #100E0C;
+  border: 1px solid hsla(39, 60%, 70%, 0.22);
+}
+
+.ticket-photo {
+  width: 100%;
+  height: 148px;
+  object-fit: cover;
+  display: block;
+}
+
+.ticket-body {
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ticket-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ticket-place {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.ticket-coords {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.ticket-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px dashed var(--border-subtle);
+  border-bottom: 1px dashed var(--border-subtle);
+  font-size: 12px;
+}
+
+.metric-lbl {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.metric-val {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+.ticket-stub-easter {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: hsla(39, 90%, 68%, 0.06);
+  border-left: 2px solid var(--amber-core);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stub-note-origin {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.stub-reflection {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.55;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.modal-actions > button {
+  flex: 1;
+  min-width: 130px;
+}
+
+/* Passbook List */
+.passbook-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat-box {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-darkroom);
+  border: 1px solid var(--border-subtle);
+}
+
+.stat-num {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--amber-core);
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.passbook-list {
+  max-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pass-history-item {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-darkroom);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.pass-history-thumb {
+  width: 68px;
+  height: 46px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Pro Pricing Cards */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.plan-card {
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--bg-darkroom);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.plan-card.recommended {
+  border-color: var(--amber-core);
+  background: hsla(39, 90%, 68%, 0.06);
+}
+
+.plan-price {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--text-primary);
+}
+
+.benefit-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.benefit-list li::before {
+  content: "✦ ";
+  color: var(--amber-core);
+}
+
+/* Responsive Mobile Portrait Adjustments (< 640px) */
+@media (max-width: 640px) {
+  .corridor-shell {
+    padding: 16px 14px 48px;
+    gap: 20px;
+  }
+  .bench-grid {
+    grid-template-columns: 1fr;
+  }
+  .sanctuary-shell {
+    padding: 10px 10px 22px;
+    gap: 10px;
+  }
+  .mode-tabs-bar {
+    grid-template-columns: 1fr;
+  }
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+  .place-coords {
+    display: none;
+  }
+}

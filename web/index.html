@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Benchlight · 小坐 — 找张地球上的真实长椅安静坐一会儿，点亮心中的光。融合真实世界长椅视窗、无声微光同坐与三步微光正念助眠。" />
+  <meta name="theme-color" content="#0B0A09" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Benchlight · 小坐 — 坐一会儿，点亮心中的光</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- ==================== VIEW 1: ZERO-LOGIN BENCH CORRIDOR ==================== -->
+  <main id="corridorView" class="corridor-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-ember" aria-hidden="true">
+          <span class="brand-ember-dot"></span>
+        </div>
+        <div>
+          <h1 id="brandTitle" class="brand-title">Benchlight · 小坐</h1>
+          <p id="brandSlogan" class="brand-slogan">坐一会儿，点亮心中的光 · Sit awhile, light up within</p>
+        </div>
+      </div>
+
+      <nav class="top-actions" aria-label="Global actions">
+        <button id="openPassbookBtn" type="button" class="nav-pill">
+          <span id="lblPassbookBtn">微光票册</span>
+          <span id="passbookCountBadge" class="badge-count">0</span>
+        </button>
+        <button id="tierStatusBtn" type="button" class="nav-pill" title="点击可体验会员说明或切换预览身份">
+          <span id="lblTierStatus">免费体验券 · 剩 3 次</span>
+        </button>
+        <button id="demoRoleToggleBtn" type="button" class="nav-pill">
+          <span id="lblRoleSwitch">切换 Pro 预览</span>
+        </button>
+        <button id="langSwitchBtn" type="button" class="nav-pill">EN / 中文</button>
+      </nav>
+    </header>
+
+    <section class="corridor-intro" aria-labelledby="corridorHeading">
+      <div class="intro-copy">
+        <h2 id="corridorHeading">选一张真实世界的长椅，推门直接坐下</h2>
+        <p id="corridorSub">全部 6 张真实长椅永久免费开放 · 100% 固定三脚架实拍与野外立体声收音 · 免登录零打扰</p>
+      </div>
+      <div id="moodFilterBar" class="filter-strip" role="tablist" aria-label="Filter benches by mood"></div>
+    </section>
+
+    <section id="benchCardsGrid" class="bench-grid" aria-label="Real-world benches"></section>
+
+    <footer class="corridor-footer-note">
+      <span id="corridorFootLeft">外皮「纯静坐」永远零人声不唠叨；想深度减压或入睡时，可在长椅内切入「微光正念」或「睡前助眠舱」。</span>
+      <span id="corridorFootRight" class="bench-coords">每张长椅限 7–9 人并肩 · 满员自动分流新长椅</span>
+    </footer>
+  </main>
+
+  <!-- ==================== VIEW 2: THREE-ZONE DARKROOM SANCTUARY ==================== -->
+  <section id="sanctuaryView" class="sanctuary-shell hidden" aria-label="Bench Sanctuary">
+    <!-- Top Whisper Header (Outside video frame) -->
+    <header class="sanctuary-topbar">
+      <div class="place-meta">
+        <h2 id="activePlaceName" class="place-name">卡拉洛奇 · 暮色海岸长椅</h2>
+        <span id="activePlaceCoords" class="place-coords">47.60°N, 124.37°W</span>
+      </div>
+      <div class="sanctuary-top-btns">
+        <button id="fullscreenToggleBtn" type="button" class="ghost-btn">满屏看景</button>
+        <button id="leaveBenchBtn" type="button" class="ghost-btn">起身离开</button>
+      </div>
+    </header>
+
+    <!-- ZONE 1 (16:9 Pure Real Camera Window) + ZONE 2 (Wooden Bench Companion Rail) -->
+    <div id="theaterUnit" class="theater-unit">
+      <div class="pov-window">
+        <video
+          id="povVideo"
+          class="pov-video"
+          loop
+          muted
+          playsinline
+          webkit-playsinline
+          preload="auto"
+        ></video>
+        <div id="sleepDimVeil" class="sleep-dim-veil"></div>
+        <button id="exitFullscreenFloatBtn" type="button" class="fs-exit-btn hidden">退出满屏</button>
+      </div>
+
+      <!-- ZONE 2: Weathered Walnut Bench Rail & 7–9 Lights -->
+      <div id="benchRail" class="bench-rail">
+        <div id="railHorizonProgress" class="rail-horizon-progress"></div>
+        <div id="railRipple" class="rail-ripple"></div>
+
+        <div class="seats-cluster">
+          <div id="seatLightsRow" class="seat-lights-row" aria-label="Bench companion lights"></div>
+          <span id="presenceStatusText" class="presence-status">轻触你面前的虚线圆点，点亮落座微光</span>
+        </div>
+
+        <div class="rail-actions">
+          <button id="quietNodBtn" type="button" class="rail-btn">轻轻点头致意</button>
+          <button id="soloBenchBtn" type="button" class="rail-btn">独处包场 · Pro</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ZONE 3: LOWER DARKROOM THUMB CONTROLS & MINDFULNESS GUIDANCE -->
+    <div id="lowerControlZone" class="lower-darkroom">
+      <!-- Gentle Time-Reached Bell Bar (Only appears when planned timer completes) -->
+      <div id="gentleBellBar" class="gentle-bell-bar hidden">
+        <span id="gentleBellText" class="gentle-bell-text">远处传来小镇钟声，约定的小坐时间到了。</span>
+        <div class="pill-group">
+          <button id="stayLongerBtn" type="button" class="ghost-btn">再多坐 5 分钟</button>
+          <button id="finishAndCollectBtn" type="button" class="primary-amber-btn">起身 · 收下小坐纪念票</button>
+        </div>
+      </div>
+
+      <!-- Mode Switcher: Just Sit (Free) | Light Mindfulness (Pro) | Sleep Cabin (Pro) -->
+      <div class="mode-tabs-bar" role="tablist">
+        <button id="tabJustSit" type="button" class="mode-tab active" data-mode="sit">
+          <span id="lblTabSit">纯静坐 · 放空</span>
+        </button>
+        <button id="tabMindfulness" type="button" class="mode-tab" data-mode="mindful">
+          <span id="lblTabMindful">微光正念 · 调息</span>
+          <span class="pro-mini-tag">Pro</span>
+        </button>
+        <button id="tabSleepCabin" type="button" class="mode-tab" data-mode="sleep">
+          <span id="lblTabSleep">睡前助眠 · 熄灯</span>
+          <span class="pro-mini-tag">Pro</span>
+        </button>
+      </div>
+
+      <!-- Panel A: Pure Just Sit Controls -->
+      <div id="panelJustSit" class="controls-grid">
+        <div class="pill-group">
+          <span id="lblSitDur" class="group-label">小坐时长：</span>
+          <div id="sitDurOptions" class="pill-group"></div>
+        </div>
+        <label class="slider-control">
+          <span id="lblAmbientVol">现场原声</span>
+          <input id="ambientVolSlider" type="range" min="0" max="100" value="80" />
+        </label>
+      </div>
+
+      <!-- Panel B: 3-Step Light-Guided Mindfulness Controls & Lower Lyric Guidance -->
+      <div id="panelMindfulness" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="mindful-lyric-box">
+          <div class="mindful-step-row">
+            <span id="mindfulPhaseLabel" class="mindful-phase-pill">第一步 · 睁眼借光松肩</span>
+            <span id="mindfulBreathReadout">跟随长椅微光：缓亮吸气 · 慢暗松肩</span>
+          </div>
+          <p id="mindfulCueText" class="mindful-cue-line">
+            先不用急着闭眼。让视线虚虚地落在长椅边这盏微光上……光亮起时吸气，光暗下时把肩膀顺着呼气松下来。
+          </p>
+        </div>
+
+        <div class="controls-grid">
+          <div class="pill-group">
+            <span id="lblBreathPattern" class="group-label">呼吸节律：</span>
+            <div id="breathPatternOptions" class="pill-group"></div>
+          </div>
+          <div class="pill-group">
+            <span id="lblMindfulDur" class="group-label">练习时长：</span>
+            <div id="mindfulDurOptions" class="pill-group"></div>
+          </div>
+          <div class="pill-group">
+            <button id="testRecallBtn" type="button" class="opt-chip" title="立即演示一次 90 秒防走神声光轻叩召回">
+              试听「走神声光召回」
+            </button>
+            <button id="voiceCueToggleBtn" type="button" class="opt-chip">
+              人声短口令：关
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel C: Sleep Wind-down Cabin Controls -->
+      <div id="panelSleepCabin" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="mindful-lyric-box">
+          <div class="mindful-step-row">
+            <span id="sleepStatusBadge" class="mindful-phase-pill">生理级熄灯渐暗进行中</span>
+            <span id="sleepDimPercentReadout" class="bench-coords">当前画面亮度 100%</span>
+          </div>
+          <p id="sleepDescLine" class="mindful-cue-line">
+            实景画面将模拟眼皮困倦缓缓暗至纯黑，到点前环境原声平滑渐隐并自动停播，安心闭眼入睡吧。
+          </p>
+        </div>
+
+        <div class="controls-grid">
+          <div class="pill-group">
+            <span id="lblSleepDur" class="group-label">助眠定时：</span>
+            <div id="sleepDurOptions" class="pill-group"></div>
+          </div>
+          <label class="slider-control">
+            <span id="lblHearthMix">叠加壁炉柴火声</span>
+            <input id="hearthMixSlider" type="range" min="0" max="100" value="35" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Single-Way Heart-Note Bar (Dissolves into wind; echoed only on Souvenir Pass!) -->
+      <div class="whisper-note-bar">
+        <div id="heartNoteCollapsed" class="controls-grid" style="width:100%;">
+          <span id="heartNoteHint" class="presence-status">心里堵着事？写下几个字随风散去，不在坐中打扰，起身时留在纪念票根上。</span>
+          <button id="openHeartNoteBtn" type="button" class="rail-btn">留一句心事随风散去</button>
+        </div>
+
+        <form id="heartNoteForm" class="heart-note-form hidden">
+          <input
+            id="heartNoteInput"
+            type="text"
+            maxlength="60"
+            class="heart-input"
+            placeholder="写下一句此刻的疲惫或烦心事，随风散去…"
+          />
+          <button id="sendHeartNoteBtn" type="submit" class="primary-amber-btn">随风散去</button>
+          <button id="cancelHeartNoteBtn" type="button" class="ghost-btn">收起</button>
+        </form>
+
+        <div id="heartNoteDissolveToast" class="dissolve-toast hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODAL 1: FILM SOUVENIR PASS & STUB EASTER EGG ==================== -->
+  <div id="passModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="passModalTitle">
+    <div class="modal-card">
+      <div>
+        <h3 id="passModalTitle" class="brand-title">心中的光，已温暖点亮</h3>
+        <p id="passModalSubtitle" class="brand-slogan">收下这张真实长椅的小坐纪念票</p>
+      </div>
+
+      <article class="souvenir-ticket">
+        <img id="ticketPhoto" class="ticket-photo" src="./media/ocean_poster.jpg" alt="Bench view snapshot" />
+        <div class="ticket-body">
+          <div class="ticket-head">
+            <span id="ticketPlaceName" class="ticket-place"></span>
+            <span id="ticketPlaceCoords" class="ticket-coords"></span>
+          </div>
+
+          <div class="ticket-metrics">
+            <div>
+              <div id="lblTicketDur" class="metric-lbl">停留时长</div>
+              <div id="ticketDurVal" class="metric-val"></div>
+            </div>
+            <div>
+              <div id="lblTicketMode" class="metric-lbl">小坐方式</div>
+              <div id="ticketModeVal" class="metric-val"></div>
+            </div>
+            <div>
+              <div id="lblTicketPeers" class="metric-lbl">并肩微光</div>
+              <div id="ticketPeersVal" class="metric-val" style="color:var(--amber-core);"></div>
+            </div>
+          </div>
+
+          <div class="ticket-stub-easter">
+            <div id="ticketStubOrigin" class="stub-note-origin">票根回响</div>
+            <p id="ticketStubReflection" class="stub-reflection"></p>
+          </div>
+        </div>
+      </article>
+
+      <div class="modal-actions">
+        <button id="downloadTicketPngBtn" type="button" class="ghost-btn">保存高清纪念票 PNG</button>
+        <button id="closePassModalBtn" type="button" class="primary-amber-btn">收入票册 · 返回走廊</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: PERSONAL PASSBOOK JOURNAL ==================== -->
+  <div id="passbookModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="passbookTitle">
+    <div class="modal-card wide">
+      <div class="sanctuary-topbar">
+        <div>
+          <h3 id="passbookTitle" class="brand-title">我的微光票册</h3>
+          <p id="passbookSubtitle" class="brand-slogan">每一次停下来喘口气，都算数（iOS 正式版支持同步 Apple Health 正念时长）</p>
+        </div>
+        <button id="closePassbookBtn" type="button" class="ghost-btn">关闭</button>
+      </div>
+
+      <div class="passbook-stats">
+        <div class="stat-box">
+          <div id="statTotalSits" class="stat-num">0</div>
+          <div id="lblStatSits" class="stat-label">累计小坐次数</div>
+        </div>
+        <div class="stat-box">
+          <div id="statTotalMins" class="stat-num">0m</div>
+          <div id="lblStatMins" class="stat-label">累计静心与正念</div>
+        </div>
+        <div class="stat-box">
+          <div id="statBenchesVisited" class="stat-num">0 / 6</div>
+          <div id="lblStatPlaces" class="stat-label">点亮过的地球长椅</div>
+        </div>
+      </div>
+
+      <div id="passbookHistoryList" class="passbook-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: HONEST PRO MEMBERSHIP (LIGHTKEEPER) ==================== -->
+  <div id="proModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <div class="modal-card">
+      <div>
+        <span class="pro-mini-tag">Benchlight Pro · 守光人计划</span>
+        <h3 id="proModalTitle" class="brand-title" style="margin-top:6px;">把长椅上的安静，延续成深度正念与好眠</h3>
+        <p id="proModalDesc" class="brand-slogan" style="margin-top:4px;">
+          全部 6 张地球真实长椅永远免费开放。升级 Pro 解锁完整的无声微光正念、睡前熄灯助眠舱与私人微光票册。
+        </p>
+      </div>
+
+      <ul id="proBenefitsList" class="benefit-list">
+        <li>无限畅用「三步微光正念法」（半垂眼借光调息 + 90秒防走神声光召回）</li>
+        <li>无限开启「睡前助眠舱」（生理级屏幕渐暗熄灯 + 壁炉柴火混音 + 渐隐停播）</li>
+        <li>无限次「心事随风投递 & 票根专属回响」及云端微光票册永久珍藏</li>
+        <li>解锁「独处包场模式」，随时独自安静拥有整张长椅</li>
+      </ul>
+
+      <div class="pricing-grid">
+        <div class="plan-card recommended">
+          <span class="pro-mini-tag" style="align-self:flex-start;">年度守光 · 含 7 天免费试坐</span>
+          <div id="priceAnnual" class="plan-price">¥98 / 年</div>
+          <span id="priceAnnualSub" class="metric-lbl">折合每月 ¥8.1 · 海外 $24.99/yr</span>
+        </div>
+        <div class="plan-card">
+          <span class="metric-lbl">月度随心</span>
+          <div id="priceMonthly" class="plan-price">¥12 / 月</div>
+          <span id="priceMonthlySub" class="metric-lbl">随时取消无负担 · 海外 $2.99/mo</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="unlockProDemoBtn" type="button" class="primary-amber-btn">Demo 一键开启 Pro 完整体验</button>
+        <button id="closeProModalBtn" type="button" class="ghost-btn">继续免费纯静坐</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

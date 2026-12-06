@@ -1,0 +1,10 @@
+{
+  "name": "Benchlight · 小坐",
+  "short_name": "Benchlight",
+  "description": "坐一会儿，点亮心中的光 · Sit awhile, light up within.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B0A09",
+  "theme_color": "#0B0A09",
+  "orientation": "any"
+}

@@ -1,0 +1,20 @@
+# Raw unedited source media & temporary inspection frames
+raw/
+frames/
+frames_check/
+public/
+
+# Dependencies & build artifacts
+node_modules/
+dist/
+.next/
+out/
+
+# Secrets & environment variables
+.env
+.env.*
+!.env.example
+
+# OS & logs
+.DS_Store
+*.log
